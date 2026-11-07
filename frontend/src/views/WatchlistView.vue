@@ -5,6 +5,7 @@
 	import { toast } from "vue3-toastify";
 	import Close from "/close.svg";
 	import LoadingIcon from "/loadingicon.svg";
+	import NoImage from "/no-poster-image.svg";
 	import BaseLayout from "../layouts/BaseLayout.vue";
 
 	const carouselConfig = {
@@ -351,12 +352,10 @@
 							<section class="w-1/5 flex flex-col gap-2 items-center">
 								<img
 									class="w-auto rounded shadow-gray-400 shadow-sm h-[100px] lg:h-[150px] 2xl:h-[200px]"
-									:src="
-										show.image
-											? show.image.original
-											: '/no-image-available.webp'
+									:src="show.image ? show.image.original : NoImage"
+									:alt="
+										show.image ? `${show.name} image` : 'No image available'
 									"
-									:alt="show.name"
 								/>
 								<p class="2xl:text-2xl text-wrap w-auto">
 									{{
