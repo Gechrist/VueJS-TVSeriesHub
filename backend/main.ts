@@ -325,18 +325,6 @@ const checkForShowsUpdate = async () => {
 
 						// Process logic
 						if (
-							updatedShowData?._links?.nextepisode?.name === "TBA" &&
-							!existingNotification?.message?.includes("concluded")
-						) {
-							newNotification = {
-								message: `<b><i>${updatedShowData.name}</i></b>'s season has been concluded`,
-								readStatus: false,
-								showId: updatedShow,
-								previousEpisode:
-									updatedShowData?._links?.previousepisode?.name || "N/A",
-								status: updatedShowData.status,
-							};
-						} else if (
 							existingNotification?.previousEpisode !==
 							updatedShowData?._links?.previousepisode?.name
 						) {
